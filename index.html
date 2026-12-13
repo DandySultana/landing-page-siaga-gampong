@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siaga Gampong | Info Bencana Geologi Daerah Anda</title>
+  <meta
+    name="description"
+    content="Aplikasi kesiapsiagaan bencana geologi berbasis kabupaten/kota di Aceh dengan suara Bahasa Indonesia, Aceh, dan Gayo, mode Lansia 60+, widget layar utama, dan akses offline. Sumber: MAGMA Indonesia, PVMBG."
+  />
+  <meta name="theme-color" content="#091538" />
+
+  <!-- Google Fonts matching Siaga Gampong mobile design tokens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&family=Source+Code+Pro:wght@500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E28',
+              900: '#091538',
+              800: '#0E1F54',
+            },
+            cobalt: {
+              700: '#0F3299',
+              600: '#1646C8',
+              500: '#2563EB',
+              100: '#E3ECFF',
+              50: '#F4F7FF',
+            },
+            lansia: {
+              700: '#8E3B06',
+              600: '#A6480B',
+              100: '#FEF3C7',
+            },
+            darurat: {
+              600: '#BC1818',
+              700: '#991B1B',
+            },
+            aman: {
+              600: '#15803D',
+              100: '#DCFCE7',
+            },
+            ink: {
+              900: '#091538',
+              600: '#475569',
+              500: '#64748B',
+            },
+            line: '#E2E8F5',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'system-ui', 'sans-serif'],
+            sans: ['Lato', 'system-ui', 'sans-serif'],
+            mono: ['Source Code Pro', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F9FF;
+      color: #091538;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .morph-transition {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 220ms ease,
+                  background-color 220ms ease,
+                  border-color 220ms ease,
+                  color 220ms ease;
+    }
+
+    .press-morph:active {
+      transform: scale(0.975);
+    }
+
+    .phone-screen-enter {
+      animation: screenMorph 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes screenMorph {
+      0% {
+        opacity: 0.2;
+        transform: scale(0.978) translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink-900 selection:bg-cobalt-100 selection:text-navy-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F6F9FF]/95 backdrop-blur border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center group">
+        <span class="font-heading font-bold text-[18px] tracking-tight text-navy-900">Siaga Gampong</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-ink-600">
+        <a href="#daerah" class="hover:text-cobalt-600 transition-colors">Cakupan Daerah</a>
+        <a href="#fitur" class="hover:text-cobalt-600 transition-colors">Fitur Utama</a>
+        <a href="#suara" class="hover:text-cobalt-600 transition-colors">Contoh Suara</a>
+        <a href="#pasang" class="hover:text-cobalt-600 transition-colors">Cara Pasang</a>
+      </nav>
+
+      <a
+        href="./SiagaGampong.apk"
+        download="SiagaGampong.apk"
+        class="morph-transition press-morph inline-flex items-center gap-2 rounded-full bg-navy-900 hover:bg-cobalt-600 text-white text-sm font-heading font-semibold px-4 py-2.5"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Unduh APK</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO: Immediate Download CTA Above the Fold -->
+  <main id="top">
+    <section class="pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Direct Value + Primary APK Download -->
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <h1 class="font-heading font-bold text-3xl sm:text-[42px] sm:leading-[1.15] tracking-tight text-navy-900 max-w-xl">
+            Info bencana daerah Anda, langsung terdengar tanpa buka aplikasi.
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-600 max-w-xl">
+            Pilih kabupaten atau kota di Aceh. Terima informasi gempa bumi, gerakan tanah, dan gunung api yang relevan dengan notifikasi suara Bahasa Indonesia, Aceh, atau Gayo, lengkap dengan mode Lansia 60+ dan akses offline.
+          </p>
+
+          <!-- Primary Download Block (First Focal Point) -->
+          <div class="mt-7 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a
+              href="./SiagaGampong.apk"
+              download="SiagaGampong.apk"
+              id="primaryDownloadBtn"
+              class="morph-transition press-morph inline-flex items-center justify-center gap-3 rounded-full bg-cobalt-600 hover:bg-cobalt-700 text-white font-heading font-semibold text-base px-7 py-4 shadow-sm"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Unduh Siaga Gampong (.apk)</span>
+            </a>
+
+            <a
+              href="#pasang"
+              class="morph-transition press-morph inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-cobalt-50 border border-line text-navy-900 font-heading font-semibold text-sm px-6 py-4"
+            >
+              <span>Cara pasang di Android</span>
+            </a>
+          </div>
+
+          <!-- Real File Specs -->
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-ink-500">
+            <span>File: SiagaGampong.apk</span>
+            <span>&bull;</span>
+            <span>Ukuran: 40,6 MB</span>
+            <span>&bull;</span>
+            <span>Android 8.0+</span>
+            <span>&bull;</span>
+            <span>Gratis &amp; Open Source</span>
+          </div>
+
+          <!-- Attribution -->
+          <p class="mt-6 text-xs text-ink-500 border-l-2 border-cobalt-600 pl-3 max-w-lg leading-relaxed">
+            Seluruh informasi kebencanaan geologi diteruskan apa adanya dari <strong class="text-ink-900">MAGMA Indonesia, PVMBG</strong> tanpa penafsiran tambahan.
+          </p>
+        </div>
+
+        <!-- Right Column: Interactive Dual-Mode App Preview -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <!-- Mode Switcher (Morph Pill) -->
+          <div class="inline-flex items-center p-1 rounded-full bg-white border border-line mb-4" role="tablist" aria-label="Pilih pratinjau mode usia">
+            <button
+              type="button"
+              id="tabReguler"
+              onclick="switchPreview('reguler')"
+              class="morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold bg-navy-900 text-white"
+              role="tab"
+              aria-selected="true"
+            >
+              Mode Reguler
+            </button>
+            <button
+              type="button"
+              id="tabLansia"
+              onclick="switchPreview('lansia')"
+              class="morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold text-ink-600 hover:text-navy-900"
+              role="tab"
+              aria-selected="false"
+            >
+              Mode Lansia (60+)
+            </button>
+          </div>
+
+          <!-- Clean Phone Frame -->
+          <div class="w-full max-w-[332px] rounded-[38px] bg-navy-950 p-2.5 shadow-xl border border-navy-800">
+            <!-- Screen: Mode Reguler -->
+            <div id="previewReguler" class="phone-screen-enter rounded-[30px] bg-[#F5F8FF] px-4 pt-5 pb-4 text-navy-900">
+              <!-- Top bar -->
+              <div class="flex items-center justify-between mb-3.5">
+                <span class="w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center text-navy-900">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+                  </svg>
+                </span>
+                <span class="font-heading font-bold text-[15px]">Banda Aceh</span>
+                <span class="w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center text-navy-900">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2" fill="#FFFFFF"/>
+                    <line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2" fill="#FFFFFF"/>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Solid Deep Cobalt Hero Card -->
+              <div class="rounded-[22px] bg-navy-900 p-4 text-white relative overflow-hidden">
+                <div class="flex justify-end mb-2">
+                  <div class="w-14 h-14 rounded-2xl bg-cobalt-500 border border-white/30 flex items-center justify-center">
+                    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <path d="M6 15C9.5 11.5 14 11.5 18 14.5C22 17.5 26.5 17.5 30 13.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                      <path d="M6 23C9.5 19.5 14 19.5 18 22.5C22 25.5 26.5 25.5 30 21.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <p class="font-heading font-bold text-[19px] leading-snug">Gempa kuat?<br/>Jauhi laut.</p>
+                  <button
+                    type="button"
+                    onclick="playDemoVoice('id')"
+                    title="Putar contoh suara"
+                    class="press-morph w-11 h-11 rounded-full bg-white text-navy-900 flex items-center justify-center ring-4 ring-white/20 shrink-0"
+                    aria-label="Putar contoh suara ringkasan"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="7 4 20 12 7 20 7 4"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2-col Hazard Cards -->
+              <div class="grid grid-cols-2 gap-2.5 mt-3">
+                <div class="rounded-2xl bg-white border border-line p-3">
+                  <span class="w-8 h-8 rounded-lg bg-cobalt-500 text-white flex items-center justify-center mb-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                  </span>
+                  <div class="font-heading font-semibold text-xs text-navy-900">Gempa</div>
+                  <div class="text-[11px] text-ink-500 mt-0.5">Belum ada kajian</div>
+                </div>
+                <div class="rounded-2xl bg-white border border-line p-3">
+                  <span class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 4L3 19h18L12 4zm0 4.5L15.6 15H8.4L12 8.5z"/>
+                    </svg>
+                  </span>
+                  <div class="font-heading font-semibold text-xs text-navy-900">Seulawah Agam</div>
+                  <div class="text-[11px] font-bold text-aman-600 mt-0.5">Level I Normal</div>
+                </div>
+              </div>
+
+              <!-- Open-Meteo Bar -->
+              <div class="mt-2.5 rounded-2xl bg-cobalt-600 px-3.5 py-2.5 text-white flex items-center justify-between text-xs font-bold">
+                <span>Berawan &bull; Open-Meteo</span>
+                <span class="font-heading text-sm">30&deg;</span>
+              </div>
+
+              <!-- Darurat & Tas Siaga -->
+              <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                <div class="rounded-full bg-darurat-600 text-white font-heading font-semibold text-xs text-center py-2.5">Darurat</div>
+                <div class="rounded-full bg-white border border-line text-navy-900 font-heading font-semibold text-xs text-center py-2.5">Tas siaga</div>
+              </div>
+
+              <!-- Attribution Footer -->
+              <div class="mt-3 text-center leading-tight">
+                <div class="text-[10px] font-bold text-lansia-700">13 Des 2026, 15.10 WIB</div>
+                <div class="text-[10px] text-ink-600 mt-0.5">MAGMA Indonesia, PVMBG</div>
+              </div>
+            </div>
+
+            <!-- Screen: Mode Lansia (60+) -->
+            <div id="previewLansia" class="hidden phone-screen-enter rounded-[30px] bg-navy-950 px-4 pt-5 pb-5 text-white">
+              <div class="flex justify-end mb-2">
+                <span class="rounded-full border border-white/25 px-3 py-1 text-[11px] font-semibold text-white/90">Pengaturan</span>
+              </div>
+              <div class="text-center font-heading font-bold text-2xl mb-4">Banda Aceh</div>
+
+              <div class="space-y-3">
+                <button
+                  type="button"
+                  onclick="playDemoVoice('aceh')"
+                  class="press-morph w-full rounded-2xl bg-white text-navy-900 font-heading font-bold text-xl py-6 flex items-center justify-center gap-2"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="7 4 20 12 7 20 7 4"/>
+                  </svg>
+                  <span>Dengar</span>
+                </button>
+                <div class="w-full rounded-2xl bg-darurat-600 text-white font-heading font-bold text-xl py-5 text-center">
+                  Darurat
+                </div>
+                <div class="w-full rounded-2xl bg-cobalt-600 text-white font-heading font-bold text-xl py-5 text-center">
+                  Panduan
+                </div>
+              </div>
+
+              <div class="mt-4 text-center text-[10px] text-white/70 leading-relaxed">
+                <div>MAGMA Indonesia, PVMBG &bull; 13 Des, 15.10 WIB</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs text-ink-500 text-center">
+            Ketuk tombol <strong class="text-ink-900">Putar</strong> pada pratinjau untuk mendengar contoh suara langsung.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Regional Relevance (Coastal vs Gayo Highlands) -->
+    <section id="daerah" class="py-14 sm:py-16 bg-white border-y border-line">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-heading font-semibold uppercase tracking-wider text-cobalt-600">Fokus Berbasis Daerah</p>
+          <h2 class="mt-2 font-heading font-bold text-2xl sm:text-3xl text-navy-900">
+            Setiap kabupaten di Aceh punya risiko yang berbeda.
+          </h2>
+          <p class="mt-3 text-ink-600 leading-relaxed">
+            Siaga Gampong menyaring data MAGMA Indonesia sesuai kabupaten atau kota pilihan warga agar informasi tetap singkat, tepat sasaran, dan tidak membingungkan.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Coastal Aceh -->
+          <div class="rounded-3xl bg-[#F6F9FF] border border-line p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 rounded-full bg-cobalt-100 text-cobalt-700 text-xs font-bold px-3 py-1">
+                Wilayah Pesisir
+              </span>
+              <span class="text-xs font-mono text-ink-500">Bahasa Aceh &amp; Indonesia</span>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-xl text-navy-900">
+              Kota Banda Aceh &amp; Aceh Besar
+            </h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Menampilkan kajian gempa bumi dan zona KRB tsunami pesisir, pemantauan gunung api <strong class="text-navy-900">Seulawah Agam</strong>, serta panduan cepat evakuasi menjauhi laut menuju tempat tinggi.
+            </p>
+            <div class="mt-5 pt-4 border-t border-line flex flex-wrap gap-2 text-xs font-bold text-navy-900">
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">Gempa &amp; Tsunami</span>
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">G. Seulawah Agam</span>
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">BPBD Banda Aceh &amp; Aceh Besar</span>
+            </div>
+          </div>
+
+          <!-- Gayo Highlands -->
+          <div class="rounded-3xl bg-[#F6F9FF] border border-line p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 rounded-full bg-lansia-100 text-lansia-700 text-xs font-bold px-3 py-1">
+                Dataran Tinggi Gayo
+              </span>
+              <span class="text-xs font-mono text-ink-500">Bahasa Gayo &amp; Indonesia</span>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-xl text-navy-900">
+              Aceh Tengah &amp; Bener Meriah
+            </h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Menampilkan tanggapan kejadian dan zona kerentanan gerakan tanah (longsor) saat musim hujan, pemantauan <strong class="text-navy-900">Gunung Bur Ni Telong</strong>, serta info curah hujan pelengkap dari Open-Meteo.
+            </p>
+            <div class="mt-5 pt-4 border-t border-line flex flex-wrap gap-2 text-xs font-bold text-navy-900">
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">Gerakan Tanah (Longsor)</span>
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">G. Bur Ni Telong</span>
+              <span class="rounded-lg bg-white border border-line px-2.5 py-1">Cuaca Pelengkap Open-Meteo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Core Features (Clean Solid Cards) -->
+    <section id="fitur" class="py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-heading font-semibold uppercase tracking-wider text-cobalt-600">Dirancang Untuk Warga</p>
+          <h2 class="mt-2 font-heading font-bold text-2xl sm:text-3xl text-navy-900">
+            Ringkas, mudah dibaca, dan tetap berguna saat sinyal lemah.
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-cobalt-100 text-cobalt-700 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Suara Bahasa Lokal</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Membacakan informasi resmi MAGMA dan panduan tindakan singkat dalam Bahasa Indonesia, Aceh, atau Gayo menggunakan skrip deterministik tanpa AI generatif.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-lansia-100 text-lansia-700 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Mode Mudah Lansia (60+)</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Tampilan kontras tinggi berlatar gelap dengan hanya tiga tombol raksasa: Dengar, Darurat, dan Panduan. Bisa diganti kapan saja di Pengaturan.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-cobalt-100 text-cobalt-700 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Widget Layar Utama Android</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Pantau kondisi terakhir daerah langsung dari Home Screen HP Android lengkap dengan tombol putar suara satu ketukan dan atribusi sumber resmi.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-darurat-600 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Darurat, SMS Keluarga &amp; 112</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Kirim SMS "Saya aman" atau "Tolong saya" ke kontak keluarga lewat jaringan seluler tanpa internet, panggil 112 atau BPBD daerah, serta simpan titik kumpul gampong.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-aman-100 text-aman-600 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Tas Siaga &amp; Mode Offline</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Daftar ceklis 5 perlengkapan darurat, panduan 3 jenis bencana, serta data terakhir MAGMA tetap dapat dibuka saat internet mati dengan penanda waktu pembaruan.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-line p-6">
+            <div class="w-10 h-10 rounded-xl bg-cobalt-100 text-cobalt-700 flex items-center justify-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Terbuka &amp; Modular</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Dibangun dengan komponen open source dan struktur wilayah per provinsi agar mudah dikembangkan ke provinsi lain di Indonesia dan dipelihara oleh PVMBG.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Interactive Voice Demo (Solid Navy Panel) -->
+    <section id="suara" class="py-12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl bg-navy-900 text-white p-7 sm:p-10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="text-xs font-heading font-semibold uppercase tracking-wider text-blue-300">Pratinjau Suara Deterministik</p>
+              <h2 class="mt-2 font-heading font-bold text-2xl sm:text-[26px]">
+                Dengar contoh pengumuman dalam 3 bahasa.
+              </h2>
+              <p class="mt-2 text-sm text-blue-100/80 leading-relaxed">
+                Skrip suara tidak dibuat oleh AI generatif. Setiap kalimat mengikuti format baku yang menyebutkan sumber MAGMA Indonesia, PVMBG serta panduan tindakan singkat.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="playDemoVoice('id')"
+                id="btnVoiceId"
+                class="morph-transition press-morph rounded-full bg-white text-navy-900 font-heading font-semibold text-sm px-5 py-3"
+              >
+                Indonesia
+              </button>
+              <button
+                type="button"
+                onclick="playDemoVoice('aceh')"
+                id="btnVoiceAceh"
+                class="morph-transition press-morph rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-semibold text-sm px-5 py-3"
+              >
+                Aceh
+              </button>
+              <button
+                type="button"
+                onclick="playDemoVoice('gayo')"
+                id="btnVoiceGayo"
+                class="morph-transition press-morph rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-semibold text-sm px-5 py-3"
+              >
+                Gayo
+              </button>
+              <button
+                type="button"
+                onclick="stopDemoVoice()"
+                id="btnVoiceStop"
+                class="hidden morph-transition press-morph rounded-full bg-darurat-600 text-white font-heading font-semibold text-sm px-5 py-3"
+              >
+                Hentikan
+              </button>
+            </div>
+          </div>
+
+          <!-- Transcript Box -->
+          <div class="mt-6 rounded-2xl bg-navy-950/75 border border-white/15 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span id="voiceLangBadge" class="text-xs font-mono text-blue-300">Bahasa Indonesia &bull; Contoh Pengumuman</span>
+              <span id="voiceStateText" class="text-xs text-blue-200/70">Siap diputar</span>
+            </div>
+            <p id="voiceTranscript" class="text-sm sm:text-[15px] text-white/90 leading-relaxed">
+              "Informasi kebencanaan geologi untuk Kota Banda Aceh. Sumber: MAGMA Indonesia, PVMBG. Belum ada kajian gempa baru. Panduan singkat: kenali jalur evakuasi tsunami dan jauhi pantai bila gempa terasa kuat."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 3-Step Android Installation + Repeat Download CTA -->
+    <section id="pasang" class="py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-heading font-semibold uppercase tracking-wider text-cobalt-600">Panduan Instalasi Android</p>
+          <h2 class="mt-2 font-heading font-bold text-2xl sm:text-3xl text-navy-900">
+            Pasang Siaga Gampong dalam 3 langkah singkat.
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-white border border-line p-6">
+            <span class="w-9 h-9 rounded-full bg-cobalt-100 text-cobalt-700 font-heading font-bold text-sm flex items-center justify-center mb-4">1</span>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Unduh file APK</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Tekan tombol <strong>Unduh Siaga Gampong (.apk)</strong> pada halaman ini untuk menyimpan berkas <span class="font-mono text-xs">SiagaGampong.apk</span> (40,6 MB) ke HP Android Anda.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-line p-6">
+            <span class="w-9 h-9 rounded-full bg-cobalt-100 text-cobalt-700 font-heading font-bold text-sm flex items-center justify-center mb-4">2</span>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Izinkan pemasangan</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Buka berkas APK dari panel unduhan. Jika Android meminta izin, aktifkan <em>Pasang aplikasi dari sumber ini</em> lalu ketuk <strong>Pasang</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-line p-6">
+            <span class="w-9 h-9 rounded-full bg-cobalt-100 text-cobalt-700 font-heading font-bold text-sm flex items-center justify-center mb-4">3</span>
+            <h3 class="font-heading font-semibold text-base text-navy-900">Pilih usia &amp; daerah</h3>
+            <p class="mt-2 text-sm text-ink-600 leading-relaxed">
+              Buka aplikasi, pilih Mode Reguler atau Lansia (60+), tentukan kabupaten/kota Anda, lalu aktifkan notifikasi suara dan widget layar utama.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Bottom Download Bar -->
+        <div class="mt-8 rounded-3xl bg-white border border-line p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h3 class="font-heading font-bold text-xl text-navy-900">Siap mencoba Siaga Gampong?</h3>
+            <p class="mt-1 text-sm text-ink-600">
+              Berkas resmi build Android (<span class="font-mono text-xs">SiagaGampong.apk</span> &bull; 40,6 MB &bull; v1.0.0).
+            </p>
+          </div>
+          <a
+            href="./SiagaGampong.apk"
+            download="SiagaGampong.apk"
+            class="morph-transition press-morph inline-flex items-center justify-center gap-2.5 rounded-full bg-cobalt-600 hover:bg-cobalt-700 text-white font-heading font-semibold text-sm sm:text-base px-7 py-3.5 shrink-0 w-full sm:w-auto"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Unduh APK Sekarang</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-line py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-xl">
+        <div class="font-heading font-bold text-base text-navy-900">Siaga Gampong</div>
+        <p class="text-xs text-ink-600 leading-relaxed">
+          Karya peserta <strong>MAGMA API Hackathon 2026</strong> (PVMBG, Badan Geologi, Kementerian ESDM). Sumber data bencana geologi: <strong>MAGMA Indonesia, PVMBG</strong>. Cuaca pelengkap: Open-Meteo (CC BY 4.0). Peta dasar: OpenStreetMap (ODbL).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-sm font-bold text-ink-600">
+        <a
+          href="https://github.com/DandySultana/siaga_gampong"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-cobalt-600 transition-colors"
+        >
+          Repositori GitHub
+        </a>
+        <a
+          href="./SiagaGampong.apk"
+          download="SiagaGampong.apk"
+          class="text-cobalt-600 hover:text-cobalt-700 transition-colors"
+        >
+          Unduh SiagaGampong.apk
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Internal JS: Dual-Mode Preview Switcher & Web Speech Voice Demo -->
+  <script>
+    const VOICE_SAMPLES = {
+      id: {
+        label: 'Bahasa Indonesia \u2022 Contoh Pengumuman',
+        rate: 0.96,
+        text: 'Informasi kebencanaan geologi untuk Kota Banda Aceh. Sumber: MAGMA Indonesia, PVMBG. Belum ada kajian gempa baru. Panduan singkat: kenali jalur evakuasi tsunami dan jauhi pantai bila gempa terasa kuat.',
+      },
+      aceh: {
+        label: 'Bahasa Aceh \u2022 Contoh Pengumuman',
+        rate: 0.88,
+        text: 'Assalamualaikum wareh di Banda Aceh. Nyoe haba dari MAGMA Indonesia, PVMBG. Haba geumpa golom na nyang baro. Tindakan sigra: meunyoe geumpa teuga, beu sigra peuji\u00f4h dari la\u00f4t dan \u00e9k u teumpat manyang.',
+      },
+      gayo: {
+        label: 'Bahasa Gayo \u2022 Contoh Pengumuman',
+        rate: 0.88,
+        text: 'Assalamualaikum sudere i Bener Meriah. Ini keber ari MAGMA Indonesia, PVMBG. Waktu uren lebat, periksa retak tanoh i lereng. Langkah singkat: ike tanoh mulai bergerak, segera jauh ari tebing.',
+      },
+    };
+
+    function switchPreview(mode) {
+      const regScreen = document.getElementById('previewReguler');
+      const lanScreen = document.getElementById('previewLansia');
+      const tabReg = document.getElementById('tabReguler');
+      const tabLan = document.getElementById('tabLansia');
+
+      if (mode === 'lansia') {
+        regScreen.classList.add('hidden');
+        lanScreen.classList.remove('hidden');
+        tabLan.className = 'morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold bg-lansia-600 text-white';
+        tabReg.className = 'morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold text-ink-600 hover:text-navy-900';
+        tabLan.setAttribute('aria-selected', 'true');
+        tabReg.setAttribute('aria-selected', 'false');
+      } else {
+        lanScreen.classList.add('hidden');
+        regScreen.classList.remove('hidden');
+        tabReg.className = 'morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold bg-navy-900 text-white';
+        tabLan.className = 'morph-transition rounded-full px-4 py-2 text-xs font-heading font-semibold text-ink-600 hover:text-navy-900';
+        tabReg.setAttribute('aria-selected', 'true');
+        tabLan.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    function setVoiceButtonActive(lang) {
+      const ids = { id: 'btnVoiceId', aceh: 'btnVoiceAceh', gayo: 'btnVoiceGayo' };
+      Object.entries(ids).forEach(([key, elId]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (key === lang) {
+          el.className = 'morph-transition press-morph rounded-full bg-white text-navy-900 font-heading font-semibold text-sm px-5 py-3';
+        } else {
+          el.className = 'morph-transition press-morph rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-semibold text-sm px-5 py-3';
+        }
+      });
+    }
+
+    function stopDemoVoice() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById('btnVoiceStop').classList.add('hidden');
+      document.getElementById('voiceStateText').textContent = 'Dihentikan';
+    }
+
+    function playDemoVoice(lang) {
+      const sample = VOICE_SAMPLES[lang] || VOICE_SAMPLES.id;
+      setVoiceButtonActive(lang);
+      document.getElementById('voiceLangBadge').textContent = sample.label;
+      document.getElementById('voiceTranscript').textContent = '"' + sample.text + '"';
+
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceStateText').textContent = 'Browser tidak mendukung Web Speech';
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(sample.text);
+      utter.lang = 'id-ID';
+      utter.rate = sample.rate;
+
+      const voices = window.speechSynthesis.getVoices() || [];
+      const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('id'));
+      if (idVoice) utter.voice = idVoice;
+
+      const stopBtn = document.getElementById('btnVoiceStop');
+      const stateEl = document.getElementById('voiceStateText');
+
+      utter.onstart = () => {
+        stopBtn.classList.remove('hidden');
+        stateEl.textContent = 'Sedang memutar...';
+      };
+      utter.onend = () => {
+        stopBtn.classList.add('hidden');
+        stateEl.textContent = 'Selesai diputar';
+      };
+      utter.onerror = () => {
+        stopBtn.classList.add('hidden');
+        stateEl.textContent = 'Siap diputar';
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
